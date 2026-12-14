@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24143d">
+  <title>Eşitlik Mümkün — Kart Oyunu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <header class="topbar">
+      <button class="icon-button" id="menuButton" aria-label="Oyunu yeniden başlat" title="Yeniden başlat">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="brand" aria-label="Eşitlik Mümkün">
+        <span class="brand-mark">=</span>
+        <span><strong>Eşitlik</strong><em>Mümkün</em></span>
+      </div>
+
+      <div class="status-strip" aria-label="Oyun durumu">
+        <div class="score-block"><span>Puan</span><strong id="score">0</strong></div>
+        <div class="progress-block">
+          <div class="progress-label"><span>Eşitliğe kalan</span><strong id="remaining">12</strong></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+        </div>
+      </div>
+
+      <button class="help-button" id="helpButton" aria-label="Nasıl oynanır?">?</button>
+    </header>
+
+    <section class="playfield" aria-live="polite">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <div class="card-stage">
+        <button class="deck-arrow deck-arrow-left" id="previousButton" aria-label="Önceki karta bak">‹</button>
+        <div class="card-deck">
+          <article class="preview-card preview-left" id="previousCard" aria-hidden="true"></article>
+
+          <article class="scenario-card" id="scenarioCard">
+            <div class="card-tape"></div>
+            <figure class="scene" id="scene" aria-hidden="true"></figure>
+            <div class="scenario-copy">
+              <span class="eyebrow" id="scenarioPlace">OKULDA</span>
+              <h1 id="scenarioText"></h1>
+              <p>Bu eşitsizliği dönüştürecek iki gücü bul.</p>
+            </div>
+            <div class="power-slots" id="powerSlots">
+              <button class="power-slot" data-slot="place" aria-label="Mekân gücü yuvası"><span>+</span><small>Mekân</small></button>
+              <div class="slot-join">+</div>
+              <button class="power-slot" data-slot="type" aria-label="Durum gücü yuvası"><span>+</span><small>Durum</small></button>
+            </div>
+            <button class="check-button" id="checkButton" disabled>Güçleri kullan</button>
+          </article>
+
+          <article class="preview-card preview-right" id="nextCard" aria-hidden="true"></article>
+        </div>
+        <button class="deck-arrow deck-arrow-right" id="nextButton" aria-label="Sonraki karta bak">›</button>
+      </div>
+
+      <p class="coach" id="coach"><span>İpucu</span> Bir mavi mekân ve bir mercan durum gücü seç.</p>
+    </section>
+
+    <section class="power-dock" aria-label="Güç kartların">
+      <div class="dock-heading">
+        <div><span class="mini-label">OYUN ALANIN</span><h2>Güç kartların</h2></div>
+        <p>Seçmek için dokun ya da karta sürükle.</p>
+      </div>
+      <div class="power-list" id="powerList"></div>
+      <div class="support-area">
+        <div><span class="mini-label">ÖZEL GÜÇ</span><h3>Destek al</h3></div>
+        <button class="support-card" id="supportButton">
+          <span class="support-icon">✦</span>
+          <span><strong>Kartı dönüştür</strong><small><b id="supportCount">2</b> kullanım kaldı</small></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel paper-panel">
+      <button class="modal-close" data-close-modal aria-label="Kapat">×</button>
+      <span class="mini-label">KISA REHBER</span>
+      <h2 id="helpTitle">Eşitsizliği doğru güçlerle dönüştür.</h2>
+      <div class="how-grid">
+        <div><b>01</b><strong>Durumu oku</strong><p>Kartın nerede geçtiğini ve nasıl bir eşitsizlik anlattığını düşün.</p></div>
+        <div><b>02</b><strong>İki güç seç</strong><p>Bir mavi mekân gücü ile bir mercan durum gücünü eşleştir.</p></div>
+        <div><b>03</b><strong>Eşitliği kur</strong><p>Doğru eşleşme 5 puan kazandırır. Tüm kartları renklendir.</p></div>
+      </div>
+      <button class="primary-button" data-close-modal>Oyuna dön</button>
+    </section>
+  </div>
+
+  <div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden>
+    <div class="modal-backdrop"></div>
+    <section class="modal-panel event-panel">
+      <div class="event-stamp" id="eventIcon">✦</div>
+      <span class="mini-label" id="eventLabel">HABER KARTI</span>
+      <h2 id="eventTitle"></h2>
+      <p id="eventText"></p>
+      <button class="primary-button" id="eventContinue">Devam et</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
